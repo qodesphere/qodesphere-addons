@@ -329,9 +329,45 @@ function qs_addons_submit_contact_form( WP_REST_Request $request ) {
 		'Reply-To: ' . $name . ' <' . $email . '>',
 	);
 
+	$from_domain = wp_parse_url( home_url(), PHP_URL_HOST );
+	$from_domain = is_string( $from_domain ) ? strtolower( preg_replace( '/^www\./', '', $from_domain ) ) : '';
+	$from_email = '';
+
+	if ( '' !== $from_domain ) {
+		$from_email = 'no-reply@' . $from_domain;
+	}
+
+	if ( is_email( $from_email ) ) {
+		$site_name = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
+		$mail_headers[] = 'From: ' . $site_name . ' <' . $from_email . '>';
+	}
+
+	$mail_error = null;
+	$mail_failed_listener = static function ( $wp_error ) use ( &$mail_error ) {
+		if ( $wp_error instanceof WP_Error ) {
+			$mail_error = $wp_error;
+		}
+	};
+
+	add_action( 'wp_mail_failed', $mail_failed_listener, 10, 1 );
+
 	$sent = wp_mail( $recipient_email, $mail_subject, implode( "\n", $mail_lines ), $mail_headers );
 
+	remove_action( 'wp_mail_failed', $mail_failed_listener, 10 );
+
 	if ( ! $sent ) {
+		if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
+			$error_message = $mail_error instanceof WP_Error ? $mail_error->get_error_message() : 'unknown mail transport error';
+			error_log( // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+				sprintf(
+					'[QS Addons] Contact mail failed. recipient=%1$s from=%2$s error=%3$s',
+					$recipient_email,
+					$email,
+					$error_message
+				)
+			);
+		}
+
 		return new WP_Error( 'qs_addons_contact_send_failed', __( 'Could not send your message right now. Please try again later.', 'qs-addons' ), array( 'status' => 500 ) );
 	}
 

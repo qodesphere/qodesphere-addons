@@ -212,24 +212,33 @@ function qs_addons_render_post_share_block( $attributes, $content, $block ) {
 	$heading = ! empty( $attributes['heading'] ) ? $attributes['heading'] : __( 'Share this post', 'qs-addons' );
 	$encoded_url = rawurlencode( $permalink );
 	$encoded_text = rawurlencode( $title );
+	$twitter_via = (string) apply_filters( 'qs_addons_share_twitter_via', 'QodeSphere' );
+	$twitter_via = ltrim( trim( $twitter_via ), '@' );
+	$twitter_via = preg_replace( '/[^A-Za-z0-9_]/', '', $twitter_via );
+	$twitter_via = substr( $twitter_via, 0, 15 );
+	$x_share_url = 'https://x.com/share?url=' . $encoded_url . '&text=' . $encoded_text;
+
+	if ( '' !== $twitter_via ) {
+		$x_share_url .= '&via=' . rawurlencode( $twitter_via );
+	}
 
 	$share_links = array(
 		array(
 			'label' => __( 'Facebook', 'qs-addons' ),
 			'icon' => 'facebook',
-			'url' => 'https://www.facebook.com/sharer/sharer.php?u=' . $encoded_url,
+			'url' => 'https://www.facebook.com/sharer/sharer.php?u=' . $encoded_url . '&display=popup&ref=plugin&src=share_button',
 			'external' => true,
 		),
 		array(
 			'label' => __( 'X/Twitter', 'qs-addons' ),
 			'icon' => 'x-twitter',
-			'url' => 'https://x.com/intent/tweet?url=' . $encoded_url . '&text=' . $encoded_text,
+			'url' => $x_share_url,
 			'external' => true,
 		),
 		array(
 			'label' => __( 'LinkedIn', 'qs-addons' ),
 			'icon' => 'linkedin',
-			'url' => 'https://www.linkedin.com/sharing/share-offsite/?url=' . $encoded_url,
+			'url' => 'https://www.linkedin.com/shareArticle?mini=true&url=' . $encoded_url . '&text=' . $encoded_text,
 			'external' => true,
 		),
 		array(
