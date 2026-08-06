@@ -1,0 +1,38 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "qs-addons/newsletter-signup",
+	"version": "1.0.0",
+	"title": "QodeSphere Newsletter Signup",
+	"category": "widgets",
+	"icon": "email-alt",
+	"description": "Adds a newsletter signup form integrated with Mailchimp.",
+	"keywords": ["newsletter", "signup", "mailchimp", "email"],
+	"textdomain": "qs-addons",
+	"supports": {
+		"html": false,
+		"align": false,
+		"customClassName": true
+	},
+	"attributes": {
+		"placeholder": {
+			"type": "string",
+			"default": "you@company.com"
+		},
+		"buttonLabel": {
+			"type": "string",
+			"default": "Join"
+		},
+		"successMessage": {
+			"type": "string",
+			"default": "Thanks for subscribing. Please check your inbox."
+		},
+		"errorMessage": {
+			"type": "string",
+			"default": "We could not complete your subscription right now."
+		}
+	},
+	"editorScript": "file:./index.js",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}
