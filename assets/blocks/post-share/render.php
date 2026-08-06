@@ -70,8 +70,10 @@ $wrapper_attrs = get_block_wrapper_attributes(
 		<?php foreach ( $share_links as $share_link ) : ?>
 			<?php $target_rel = $share_link['external'] ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>
 			<?php $label = esc_html( $share_link['label'] ); ?>
-			<a class="qs-btn qs-btn-outline px-4" href="<?php echo esc_url( $share_link['url'] ); ?>"<?php echo $target_rel; ?> aria-label="<?php echo esc_attr( sprintf( __( 'Share on %s', 'qs-addons' ), $label ) ); ?>">
-				<svg class="qs-icon h-4 w-4" aria-hidden="true"><use href="#qs-icon-<?php echo esc_attr( $share_link['icon'] ); ?>"></use></svg>
+			<a class="qs-btn qs-btn-outline px-4" href="<?php echo esc_url( $share_link['url'] ); ?>" <?php echo $target_rel; ?> aria-label="<?php echo esc_attr( sprintf( __( 'Share on %s', 'qs-addons' ), $label ) ); ?>">
+				<svg class="qs-icon h-4 w-4" aria-hidden="true">
+					<use href="#qs-icon-<?php echo esc_attr( $share_link['icon'] ); ?>"></use>
+				</svg>
 				<span><?php echo $label; ?></span>
 			</a>
 		<?php endforeach; ?>

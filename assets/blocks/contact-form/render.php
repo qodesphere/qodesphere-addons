@@ -46,26 +46,30 @@ $wrapper_attrs = get_block_wrapper_attributes(
 				<label class="mb-2 block text-sm font-medium text-text-primary">
 					<?php echo esc_html( $name_label ); ?>
 				</label>
-				<input type="text" class="qs-input" placeholder="<?php echo esc_attr( $name_placeholder ); ?>" required data-qs-contact-name />
+				<input type="text" class="qs-input" placeholder="<?php echo esc_attr( $name_placeholder ); ?>" required
+					data-qs-contact-name />
 			</div>
 			<div>
 				<label class="mb-2 block text-sm font-medium text-text-primary">
 					<?php echo esc_html( $email_label ); ?>
 				</label>
-				<input type="email" class="qs-input" placeholder="<?php echo esc_attr( $email_placeholder ); ?>" required data-qs-contact-email />
+				<input type="email" class="qs-input" placeholder="<?php echo esc_attr( $email_placeholder ); ?>"
+					required data-qs-contact-email />
 			</div>
 		</div>
 		<div>
 			<label class="mb-2 block text-sm font-medium text-text-primary">
 				<?php echo esc_html( $company_label ); ?>
 			</label>
-			<input type="text" class="qs-input" placeholder="<?php echo esc_attr( $company_placeholder ); ?>" data-qs-contact-company />
+			<input type="text" class="qs-input" placeholder="<?php echo esc_attr( $company_placeholder ); ?>"
+				data-qs-contact-company />
 		</div>
 		<div>
 			<label class="mb-2 block text-sm font-medium text-text-primary">
 				<?php echo esc_html( $message_label ); ?>
 			</label>
-			<textarea class="qs-input" rows="6" placeholder="<?php echo esc_attr( $message_placeholder ); ?>" required data-qs-contact-message></textarea>
+			<textarea class="qs-input" rows="6" placeholder="<?php echo esc_attr( $message_placeholder ); ?>" required
+				data-qs-contact-message></textarea>
 		</div>
 
 		<?php if ( ! empty( $site_key ) ) : ?>
@@ -78,7 +82,8 @@ $wrapper_attrs = get_block_wrapper_attributes(
 			</p>
 		<?php endif; ?>
 
-		<input type="text" value="" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" data-qs-contact-hp />
+		<input type="text" value="" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true"
+			data-qs-contact-hp />
 
 		<div class="flex flex-wrap gap-3 pt-2">
 			<button type="submit" class="qs-btn qs-btn-primary">
@@ -86,7 +91,8 @@ $wrapper_attrs = get_block_wrapper_attributes(
 			</button>
 
 			<?php if ( ! empty( $book_call_url ) ) : ?>
-				<a href="<?php echo esc_url( $book_call_url ); ?>" target="_blank" rel="noopener noreferrer" class="qs-btn qs-btn-outline">
+				<a href="<?php echo esc_url( $book_call_url ); ?>" target="_blank" rel="noopener noreferrer"
+					class="qs-btn qs-btn-outline">
 					<?php echo esc_html( $book_call_button_text ); ?>
 				</a>
 			<?php else : ?>

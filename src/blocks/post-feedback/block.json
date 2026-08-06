@@ -1,30 +1,35 @@
 {
-	"$schema": "https://schemas.wp.org/trunk/block.json",
-	"apiVersion": 3,
-	"name": "qs-addons/post-feedback",
-	"version": "1.0.0",
-	"title": "Post Feedback",
-	"category": "widgets",
-	"icon": "feedback",
-	"description": "Collects useful/not useful feedback for posts.",
-	"keywords": ["feedback", "post", "rating", "useful"],
-	"textdomain": "qs-addons",
-	"supports": {
-		"html": false,
-		"align": false,
-		"customClassName": true
-	},
-	"attributes": {
-		"heading": {
-			"type": "string",
-			"default": "Was this useful?"
-		},
-		"detailsLabel": {
-			"type": "string",
-			"default": "What could be improved?"
-		}
-	},
-	"editorScript": "file:./index.js",
-	"viewScript": "file:./view.js",
-	"render": "file:./render.php"
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "qs-addons/post-feedback",
+  "version": "1.0.0",
+  "title": "Post Feedback",
+  "category": "widgets",
+  "icon": "feedback",
+  "description": "Collects useful/not useful feedback for posts.",
+  "keywords": [
+    "feedback",
+    "post",
+    "rating",
+    "useful"
+  ],
+  "textdomain": "qs-addons",
+  "supports": {
+    "html": false,
+    "align": false,
+    "customClassName": true
+  },
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "default": "Was this useful?"
+    },
+    "detailsLabel": {
+      "type": "string",
+      "default": "What could be improved?"
+    }
+  },
+  "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
+  "render": "file:./render.php"
 }

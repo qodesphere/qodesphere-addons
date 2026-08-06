@@ -1,164 +1,166 @@
+/* global fetch */
+
 ( function () {
-	function setStatus( root, message, isError ) {
-		var status = root.querySelector( '[data-qs-feedback-status]' );
+  function setStatus( root, message, isError ) {
+    var statusEl = root.querySelector( '[data-qs-feedback-status]' );
 
-		if ( ! status ) {
-			return;
-		}
+    if ( ! statusEl ) {
+      return;
+    }
 
-		status.textContent = message;
-		status.classList.remove( 'hidden', 'text-text-muted', 'text-primary' );
-		status.classList.add( isError ? 'text-text-muted' : 'text-primary' );
-	}
+    statusEl.textContent = message;
+    statusEl.classList.remove( 'hidden', 'text-text-muted', 'text-primary' );
+    statusEl.classList.add( isError ? 'text-text-muted' : 'text-primary' );
+  }
 
-	function setSubmitting( root, isSubmitting ) {
-		var controls = root.querySelectorAll( 'button, textarea' );
+  function setSubmitting( root, isSubmitting ) {
+    var fields = root.querySelectorAll( 'button, textarea' );
+    root.classList.toggle( 'is-submitting', isSubmitting );
+    fields.forEach( function ( field ) {
+      field.disabled = isSubmitting;
+    } );
+  }
 
-		root.classList.toggle( 'is-submitting', isSubmitting );
+  function sendFeedback( root, rating, comment ) {
+    var endpoint = root.getAttribute( 'data-endpoint' );
+    var postId = root.getAttribute( 'data-post-id' );
+    var nonce = root.getAttribute( 'data-wp-nonce' );
+    var successCopy = root.getAttribute( 'data-success-copy' );
+    var errorCopy = root.getAttribute( 'data-error-copy' );
 
-		controls.forEach( function ( control ) {
-			control.disabled = isSubmitting;
-		} );
-	}
+    if ( root.classList.contains( 'is-submitting' ) ) {
+      return Promise.resolve();
+    }
 
-	function submitFeedback( root, rating, comment ) {
-		var endpoint = root.getAttribute( 'data-endpoint' );
-		var postId = root.getAttribute( 'data-post-id' );
-		var nonce = root.getAttribute( 'data-wp-nonce' );
-		var successCopy = root.getAttribute( 'data-success-copy' );
-		var errorCopy = root.getAttribute( 'data-error-copy' );
+    setSubmitting( root, true );
 
-		if ( root.classList.contains( 'is-submitting' ) ) {
-			return Promise.resolve();
-		}
+    return fetch( endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-WP-Nonce': nonce || '',
+      },
+      body: JSON.stringify( {
+        post_id: postId,
+        rating: rating,
+        comment: comment || '',
+      } ),
+    } )
+      .then( function ( response ) {
+        return response.json().then( function ( payload ) {
+          if ( ! response.ok ) {
+            throw new Error( payload.message || errorCopy );
+          }
 
-		setSubmitting( root, true );
+          return payload;
+        } );
+      } )
+      .then( function () {
+        var actions = root.querySelector( '[data-qs-feedback-actions]' );
+        var detailsForm = root.querySelector( '[data-qs-feedback-form]' );
 
-		return fetch( endpoint, {
-			method: 'POST',
-			headers: {
-				'Content-Type': 'application/json',
-				'X-WP-Nonce': nonce || '',
-			},
-			body: JSON.stringify( {
-				post_id: postId,
-				rating: rating,
-				comment: comment || '',
-			} ),
-		} )
-			.then( function ( response ) {
-				return response.json().then( function ( data ) {
-					if ( ! response.ok ) {
-						throw new Error( data.message || errorCopy );
-					}
+        if ( actions ) {
+          actions.classList.add( 'hidden' );
+        }
 
-					return data;
-				} );
-			} )
-			.then( function () {
-				var actions = root.querySelector( '[data-qs-feedback-actions]' );
-				var form = root.querySelector( '[data-qs-feedback-form]' );
+        if ( detailsForm ) {
+          detailsForm.classList.add( 'hidden' );
+        }
 
-				if ( actions ) {
-					actions.classList.add( 'hidden' );
-				}
+        setStatus( root, successCopy, false );
+      } )
+      .catch( function (error) {
+        setStatus( root, error.message || errorCopy, true );
+      } )
+      .finally( function () {
+        setSubmitting( root, false );
+      } );
+  }
 
-				if ( form ) {
-					form.classList.add( 'hidden' );
-				}
+  function initBlock( root ) {
+    var actions = root.querySelector( '[data-qs-feedback-actions]' );
+    var detailsForm = root.querySelector( '[data-qs-feedback-form]' );
+    var commentInput = root.querySelector( '[data-qs-feedback-comment]' );
+    var cancelButton = root.querySelector( '[data-qs-feedback-cancel]' );
 
-				setStatus( root, successCopy, false );
-			} )
-			.catch( function ( error ) {
-				setStatus( root, error.message || errorCopy, true );
-			} )
-			.finally( function () {
-				setSubmitting( root, false );
-			} );
-	}
+    if ( ! actions ) {
+      return;
+    }
 
-	function initFeedbackBlock( root ) {
-		var actions = root.querySelector( '[data-qs-feedback-actions]' );
-		var form = root.querySelector( '[data-qs-feedback-form]' );
-		var textarea = root.querySelector( '[data-qs-feedback-comment]' );
-		var cancel = root.querySelector( '[data-qs-feedback-cancel]' );
+    actions.addEventListener( 'click', function ( event ) {
+      var button = event.target.closest( '[data-qs-feedback-rating]' );
 
-		if ( ! actions ) {
-			return;
-		}
+      if ( ! button ) {
+        return;
+      }
 
-		actions.addEventListener( 'click', function ( event ) {
-			var button = event.target.closest( '[data-qs-feedback-rating]' );
+      var rating = button.getAttribute( 'data-qs-feedback-rating' );
 
-			if ( ! button ) {
-				return;
-			}
+      if ( rating !== 'yes' ) {
+        if ( detailsForm ) {
+          detailsForm.classList.remove( 'hidden' );
+        }
 
-			var rating = button.getAttribute( 'data-qs-feedback-rating' );
+        if ( commentInput ) {
+          commentInput.focus();
+        }
 
-			if ( 'yes' === rating ) {
-				submitFeedback( root, 'yes', '' );
-				return;
-			}
+        return;
+      }
 
-			if ( form ) {
-				form.classList.remove( 'hidden' );
-				if ( textarea ) {
-					textarea.focus();
-				}
-			}
-		} );
+      sendFeedback( root, 'yes', '' );
+    } );
 
-		if ( cancel && form ) {
-			cancel.addEventListener( 'click', function () {
-				form.classList.add( 'hidden' );
-			} );
-		}
+    if ( cancelButton && detailsForm ) {
+      cancelButton.addEventListener( 'click', function () {
+        detailsForm.classList.add( 'hidden' );
+      } );
+    }
 
-		if ( form ) {
-			form.addEventListener( 'submit', function ( event ) {
-				var commentValue = textarea ? textarea.value.trim() : '';
-				var minCommentLength = parseInt(
-					root.getAttribute( 'data-min-comment-length' ) || '10',
-					10
-				);
-				var emptyCopy =
-					root.getAttribute( 'data-empty-copy' ) ||
-					'Please add your feedback before sending.';
-				var tooShortCopy =
-					root.getAttribute( 'data-too-short-copy' ) ||
-					'Please enter more details before sending.';
+    if ( ! detailsForm ) {
+      return;
+    }
 
-				event.preventDefault();
+    detailsForm.addEventListener( 'submit', function ( event ) {
+      var comment = commentInput ? commentInput.value.trim() : '';
+      var minLength = parseInt(
+        root.getAttribute( 'data-min-comment-length' ) || '10',
+        10
+      );
+      var emptyCopy =
+        root.getAttribute( 'data-empty-copy' ) ||
+        'Please add your feedback before sending.';
+      var shortCopy =
+        root.getAttribute( 'data-too-short-copy' ) ||
+        'Please enter more details before sending.';
 
-				if ( Number.isNaN( minCommentLength ) || minCommentLength < 1 ) {
-					minCommentLength = 1;
-				}
+      event.preventDefault();
 
-				if ( ! commentValue ) {
-					setStatus( root, emptyCopy, true );
-					if ( textarea ) {
-						textarea.focus();
-					}
-					return;
-				}
+      if ( Number.isNaN( minLength ) || minLength < 1 ) {
+        minLength = 1;
+      }
 
-				if ( commentValue.length < minCommentLength ) {
-					setStatus( root, tooShortCopy, true );
-					if ( textarea ) {
-						textarea.focus();
-					}
-					return;
-				}
+      if ( ! comment ) {
+        setStatus( root, emptyCopy, true );
+        if ( commentInput ) {
+          commentInput.focus();
+        }
+        return;
+      }
 
-				submitFeedback( root, 'needs_detail', commentValue );
-			} );
-		}
-	}
+      if ( comment.length < minLength ) {
+        setStatus( root, shortCopy, true );
+        if ( commentInput ) {
+          commentInput.focus();
+        }
+        return;
+      }
 
-	document.addEventListener( 'DOMContentLoaded', function () {
-		var blocks = document.querySelectorAll( '.qs-post-feedback' );
+      sendFeedback( root, 'needs_detail', comment );
+    } );
+  }
 
-		blocks.forEach( initFeedbackBlock );
-	} );
+  document.addEventListener( 'DOMContentLoaded', function () {
+    document.querySelectorAll( '.qs-post-feedback' ).forEach( initBlock );
+  } );
 } )();

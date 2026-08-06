@@ -1,29 +1,37 @@
 {
-	"$schema": "https://schemas.wp.org/trunk/block.json",
-	"apiVersion": 3,
-	"name": "qs-addons/table-of-contents",
-	"version": "1.0.0",
-	"title": "Table of Contents",
-	"category": "widgets",
-	"icon": "list-view",
-	"description": "Automatically generates links from post headings.",
-	"keywords": ["table of contents", "toc", "headings", "navigation"],
-	"textdomain": "qs-addons",
-	"supports": {
-		"html": false,
-		"align": false,
-		"customClassName": true
-	},
-	"attributes": {
-		"heading": {
-			"type": "string",
-			"default": "On this page"
-		},
-		"levels": {
-			"type": "array",
-			"default": [2, 3]
-		}
-	},
-	"editorScript": "file:./index.js",
-	"render": "file:./render.php"
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "qs-addons/table-of-contents",
+  "version": "1.0.0",
+  "title": "Table of Contents",
+  "category": "widgets",
+  "icon": "list-view",
+  "description": "Automatically generates links from post headings.",
+  "keywords": [
+    "table of contents",
+    "toc",
+    "headings",
+    "navigation"
+  ],
+  "textdomain": "qs-addons",
+  "supports": {
+    "html": false,
+    "align": false,
+    "customClassName": true
+  },
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "default": "On this page"
+    },
+    "levels": {
+      "type": "array",
+      "default": [
+        2,
+        3
+      ]
+    }
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
 }

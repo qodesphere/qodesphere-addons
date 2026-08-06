@@ -22,13 +22,9 @@ $wrapper_attrs = get_block_wrapper_attributes(
 ?>
 <div <?php echo $wrapper_attrs; ?>>
 	<form class="flex gap-2" data-qs-newsletter-form>
-		<input
-			type="email"
+		<input type="email"
 			class="qs-input border-border-strong bg-background text-text-primary placeholder:text-text-muted focus:border-primary"
-			required
-			data-qs-newsletter-email
-			placeholder="<?php echo esc_attr( $placeholder ); ?>"
-		/>
+			required data-qs-newsletter-email placeholder="<?php echo esc_attr( $placeholder ); ?>" />
 		<button type="submit" class="qs-btn qs-btn-primary px-4" data-qs-newsletter-submit>
 			<?php echo esc_html( $button_label ); ?>
 		</button>

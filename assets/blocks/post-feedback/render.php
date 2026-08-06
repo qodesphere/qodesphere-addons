@@ -44,20 +44,18 @@ $wrapper_attrs = get_block_wrapper_attributes(
 		</button>
 	</div>
 	<form class="mt-4 hidden" data-qs-feedback-form>
-		<label class="block text-sm font-medium text-text-primary" for="qs-feedback-comment-<?php echo esc_attr( $post_id ); ?>">
+		<label class="block text-sm font-medium text-text-primary"
+			for="qs-feedback-comment-<?php echo esc_attr( $post_id ); ?>">
 			<?php echo esc_html( $details_label ); ?>
 		</label>
-		<textarea
-			id="qs-feedback-comment-<?php echo esc_attr( $post_id ); ?>"
-			class="qs-input mt-2 min-h-32 resize-y"
-			maxlength="1000"
-			minlength="<?php echo esc_attr( $min_comment_length ); ?>"
-			required
-			data-qs-feedback-comment
-		></textarea>
+		<textarea id="qs-feedback-comment-<?php echo esc_attr( $post_id ); ?>" class="qs-input mt-2 min-h-32 resize-y"
+			maxlength="1000" minlength="<?php echo esc_attr( $min_comment_length ); ?>" required
+			data-qs-feedback-comment></textarea>
 		<div class="mt-3 flex flex-wrap gap-2">
-			<button type="submit" class="qs-btn qs-btn-primary"><?php esc_html_e( 'Send Feedback', 'qs-addons' ); ?></button>
-			<button type="button" class="qs-btn qs-btn-outline" data-qs-feedback-cancel><?php esc_html_e( 'Cancel', 'qs-addons' ); ?></button>
+			<button type="submit"
+				class="qs-btn qs-btn-primary"><?php esc_html_e( 'Send Feedback', 'qs-addons' ); ?></button>
+			<button type="button" class="qs-btn qs-btn-outline"
+				data-qs-feedback-cancel><?php esc_html_e( 'Cancel', 'qs-addons' ); ?></button>
 		</div>
 	</form>
 	<p class="mt-3 hidden text-sm text-text-muted" data-qs-feedback-status aria-live="polite"></p>

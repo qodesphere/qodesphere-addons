@@ -1,0 +1,5 @@
+.git/
+.npm-cache/
+node_modules/
+src/
+package-lock.json

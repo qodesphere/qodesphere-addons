@@ -91,7 +91,8 @@ $wrapper_attrs = get_block_wrapper_attributes( array( 'class' => 'qs-card' ) );
 			<?php foreach ( $items as $item ) : ?>
 				<?php $item_class = 2 < $item['level'] ? 'toc-depth-' . $item['level'] . ' pl-4' : 'toc-depth-' . $item['level']; ?>
 				<li class="<?php echo esc_attr( $item_class ); ?>">
-					<a class="hover:text-primary" href="#<?php echo esc_attr( $item['id'] ); ?>"><?php echo esc_html( $item['text'] ); ?></a>
+					<a class="hover:text-primary"
+						href="#<?php echo esc_attr( $item['id'] ); ?>"><?php echo esc_html( $item['text'] ); ?></a>
 				</li>
 			<?php endforeach; ?>
 		</ul>

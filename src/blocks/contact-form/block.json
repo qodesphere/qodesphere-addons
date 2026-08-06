@@ -1,86 +1,91 @@
 {
-	"$schema": "https://schemas.wp.org/trunk/block.json",
-	"apiVersion": 3,
-	"name": "qs-addons/contact-form",
-	"version": "1.0.0",
-	"title": "QodeSphere Contact Form",
-	"category": "widgets",
-	"icon": "email",
-	"description": "Contact form with email delivery and Turnstile anti-spam.",
-	"keywords": ["contact", "form", "email", "turnstile"],
-	"textdomain": "qs-addons",
-	"supports": {
-		"html": false,
-		"align": false,
-		"customClassName": true
-	},
-	"attributes": {
-		"formTitle": {
-			"type": "string",
-			"default": "Send us a message"
-		},
-		"formDescription": {
-			"type": "string",
-			"default": "Tell us what you are building and where you need support."
-		},
-		"nameLabel": {
-			"type": "string",
-			"default": "Name"
-		},
-		"namePlaceholder": {
-			"type": "string",
-			"default": "Your full name"
-		},
-		"emailLabel": {
-			"type": "string",
-			"default": "Email"
-		},
-		"emailPlaceholder": {
-			"type": "string",
-			"default": "you@company.com"
-		},
-		"companyLabel": {
-			"type": "string",
-			"default": "Company"
-		},
-		"companyPlaceholder": {
-			"type": "string",
-			"default": "Company name"
-		},
-		"messageLabel": {
-			"type": "string",
-			"default": "Project details"
-		},
-		"messagePlaceholder": {
-			"type": "string",
-			"default": "Goals, timeline, and current challenges"
-		},
-		"submitButtonText": {
-			"type": "string",
-			"default": "Send Message"
-		},
-		"bookCallButtonText": {
-			"type": "string",
-			"default": "Book Discovery Call"
-		},
-		"bookCallUrl": {
-			"type": "string",
-			"default": ""
-		},
-		"recipientEmail": {
-			"type": "string",
-			"default": ""
-		},
-		"successMessage": {
-			"type": "string",
-			"default": "Thanks! Your message has been sent."
-		},
-		"errorMessage": {
-			"type": "string",
-			"default": "We could not send your message right now."
-		}
-	},
-	"editorScript": "file:./index.js",
-	"viewScript": "file:./view.js",
-	"render": "file:./render.php"
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "qs-addons/contact-form",
+  "version": "1.0.0",
+  "title": "QodeSphere Contact Form",
+  "category": "widgets",
+  "icon": "email",
+  "description": "Contact form with email delivery and Turnstile anti-spam.",
+  "keywords": [
+    "contact",
+    "form",
+    "email",
+    "turnstile"
+  ],
+  "textdomain": "qs-addons",
+  "supports": {
+    "html": false,
+    "align": false,
+    "customClassName": true
+  },
+  "attributes": {
+    "formTitle": {
+      "type": "string",
+      "default": "Send us a message"
+    },
+    "formDescription": {
+      "type": "string",
+      "default": "Tell us what you are building and where you need support."
+    },
+    "nameLabel": {
+      "type": "string",
+      "default": "Name"
+    },
+    "namePlaceholder": {
+      "type": "string",
+      "default": "Your full name"
+    },
+    "emailLabel": {
+      "type": "string",
+      "default": "Email"
+    },
+    "emailPlaceholder": {
+      "type": "string",
+      "default": "you@company.com"
+    },
+    "companyLabel": {
+      "type": "string",
+      "default": "Company"
+    },
+    "companyPlaceholder": {
+      "type": "string",
+      "default": "Company name"
+    },
+    "messageLabel": {
+      "type": "string",
+      "default": "Project details"
+    },
+    "messagePlaceholder": {
+      "type": "string",
+      "default": "Goals, timeline, and current challenges"
+    },
+    "submitButtonText": {
+      "type": "string",
+      "default": "Send Message"
+    },
+    "bookCallButtonText": {
+      "type": "string",
+      "default": "Book Discovery Call"
+    },
+    "bookCallUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "recipientEmail": {
+      "type": "string",
+      "default": ""
+    },
+    "successMessage": {
+      "type": "string",
+      "default": "Thanks! Your message has been sent."
+    },
+    "errorMessage": {
+      "type": "string",
+      "default": "We could not send your message right now."
+    }
+  },
+  "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
+  "render": "file:./render.php"
 }
