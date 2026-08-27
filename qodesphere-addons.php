@@ -37,6 +37,7 @@ function qs_addons_register_blocks() {
 		'post-share',
 		'newsletter-signup',
 		'contact-form',
+		'wordpress-support-form',
 	);
 
 	foreach ( $blocks as $block ) {

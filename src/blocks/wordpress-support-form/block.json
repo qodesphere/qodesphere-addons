@@ -1,0 +1,47 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "qs-addons/wordpress-support-form",
+  "version": "1.0.0",
+  "title": "QodeSphere WordPress Support Form",
+  "category": "widgets",
+  "icon": "sos",
+  "description": "WordPress technical support request form with website URL, issue details, attempted fixes and urgency.",
+  "keywords": [
+    "wordpress",
+    "support",
+    "form",
+    "troubleshooting"
+  ],
+  "textdomain": "qs-addons",
+  "supports": {
+    "html": false,
+    "align": false,
+    "customClassName": true
+  },
+  "attributes": {
+    "formTitle": {
+      "type": "string",
+      "default": "Get WordPress Help"
+    },
+    "formDescription": {
+      "type": "string",
+      "default": "Share the issue and current status so I can understand the impact, identify the likely path forward and respond with a practical next step."
+    },
+    "recipientEmail": {
+      "type": "string",
+      "default": ""
+    },
+    "successMessage": {
+      "type": "string",
+      "default": "Thanks! Your support request has been sent."
+    },
+    "errorMessage": {
+      "type": "string",
+      "default": "We could not send your support request right now."
+    }
+  },
+  "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
+  "render": "file:./render.php"
+}
