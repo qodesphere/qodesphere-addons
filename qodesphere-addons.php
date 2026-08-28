@@ -36,6 +36,7 @@ function qs_addons_register_blocks() {
 		'post-feedback',
 		'post-share',
 		'newsletter-signup',
+		'brevo-newsletter',
 		'contact-form',
 		'wordpress-support-form',
 	);

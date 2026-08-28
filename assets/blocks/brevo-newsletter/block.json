@@ -1,0 +1,38 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "qs-addons/brevo-newsletter",
+  "version": "1.0.0",
+  "title": "QodeSphere Brevo Newsletter",
+  "category": "widgets",
+  "icon": "email-alt",
+  "description": "Displays a styled newsletter signup card powered by a Brevo shortcode.",
+  "keywords": [
+    "newsletter",
+    "brevo",
+    "shortcode",
+    "email"
+  ],
+  "textdomain": "qs-addons",
+  "supports": {
+    "html": false,
+    "align": false,
+    "customClassName": true
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Newsletter"
+    },
+    "description": {
+      "type": "string",
+      "default": "Practical strategies to monetize your WordPress content, attract more readers, and build recurring revenue—plus product updates and new tutorials, once a month."
+    },
+    "shortcode": {
+      "type": "string",
+      "default": "[sibwp_form id=2]"
+    }
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

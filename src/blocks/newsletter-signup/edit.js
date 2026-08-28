@@ -9,14 +9,14 @@ export default function Edit( props ) {
 
 	return (
 		<div { ...blockProps }>
-			<form className="flex gap-2">
+			<form className="qs-newsletter-signup__form">
 				<input
 					type="email"
-					className="qs-input border-border-strong bg-background text-text-primary placeholder:text-text-muted focus:border-primary"
+					className="qs-newsletter-signup__input"
 					placeholder={ placeholder }
 					disabled
 				/>
-				<button type="button" className="qs-btn qs-btn-primary px-4" disabled>
+				<button type="button" className="qs-newsletter-signup__submit" disabled>
 					{ buttonLabel }
 				</button>
 			</form>
