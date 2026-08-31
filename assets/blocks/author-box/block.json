@@ -51,6 +51,10 @@
     "showFacebook": {
       "type": "boolean",
       "default": true
+    },
+    "layout": {
+      "type": "string",
+      "default": "sidebar"
     }
   },
   "editorScript": "file:./index.js",

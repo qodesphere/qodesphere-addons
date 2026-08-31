@@ -30,6 +30,8 @@ $show_avatar     = ! isset( $attributes['showAvatar'] ) || (bool) $attributes['s
 $show_linkedin   = ! isset( $attributes['showLinkedIn'] ) || (bool) $attributes['showLinkedIn'];
 $show_x          = ! isset( $attributes['showX'] ) || (bool) $attributes['showX'];
 $show_facebook   = ! isset( $attributes['showFacebook'] ) || (bool) $attributes['showFacebook'];
+$layout          = ! empty( $attributes['layout'] ) ? (string) $attributes['layout'] : 'sidebar';
+$is_main_layout  = 'main' === $layout;
 
 $author_role = trim( (string) get_user_meta( $author_id, 'qs_author_role', true ) );
 $author_bio  = trim( (string) get_the_author_meta( 'description', $author_id ) );
@@ -69,11 +71,50 @@ $social_links = array_filter(
 	}
 );
 
+$class_names = array( 'qs-author-box' );
+
+if ( $is_main_layout ) {
+	$class_names[] = 'qs-author-box-main';
+}
+
+if ( ! empty( $attributes['className'] ) ) {
+	$custom_class_names = preg_split( '/\s+/', (string) $attributes['className'] );
+
+	foreach ( $custom_class_names as $custom_class_name ) {
+		$custom_class_name = sanitize_html_class( $custom_class_name );
+
+		if ( '' !== $custom_class_name ) {
+			$class_names[] = $custom_class_name;
+		}
+	}
+}
+
 $wrapper_attrs = get_block_wrapper_attributes(
 	array(
-		'class' => 'qs-author-box',
+		'class' => implode( ' ', array_unique( $class_names ) ),
 	)
 );
+?>
+<?php
+$render_author_box_details = static function () use ( $author_bio, $social_links, $author_name ) {
+	?>
+	<?php if ( '' !== $author_bio ) : ?>
+		<div class="qs-author-box__bio">
+			<?php echo wpautop( wp_kses_post( $author_bio ) ); ?>
+		</div>
+	<?php endif; ?>
+
+	<?php if ( ! empty( $social_links ) ) : ?>
+		<div class="qs-author-box__socials" aria-label="<?php esc_attr_e( 'Author social profiles', 'qs-addons' ); ?>">
+			<?php foreach ( $social_links as $social_link ) : ?>
+				<a href="<?php echo esc_url( $social_link['url'] ); ?>" class="qs-author-box__social" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr( sprintf( __( '%1$s on %2$s', 'qs-addons' ), $author_name, $social_link['label'] ) ); ?>">
+					<i class="fa-brands fa-<?php echo esc_attr( $social_link['icon'] ); ?> qs-icon h-4 w-4" aria-hidden="true"></i>
+				</a>
+			<?php endforeach; ?>
+		</div>
+	<?php endif; ?>
+	<?php
+};
 ?>
 <div <?php echo $wrapper_attrs; ?> aria-labelledby="<?php echo esc_attr( $heading_id ); ?>">
 	<div class="qs-author-box__header">
@@ -91,22 +132,14 @@ $wrapper_attrs = get_block_wrapper_attributes(
 			<?php if ( $show_role && '' !== $author_role ) : ?>
 				<p class="qs-author-box__role"><?php echo esc_html( $author_role ); ?></p>
 			<?php endif; ?>
+
+			<?php if ( $is_main_layout ) : ?>
+				<?php $render_author_box_details(); ?>
+			<?php endif; ?>
 		</div>
 	</div>
 
-	<?php if ( '' !== $author_bio ) : ?>
-		<div class="qs-author-box__bio">
-			<?php echo wpautop( wp_kses_post( $author_bio ) ); ?>
-		</div>
-	<?php endif; ?>
-
-	<?php if ( ! empty( $social_links ) ) : ?>
-		<div class="qs-author-box__socials" aria-label="<?php esc_attr_e( 'Author social profiles', 'qs-addons' ); ?>">
-			<?php foreach ( $social_links as $social_link ) : ?>
-				<a href="<?php echo esc_url( $social_link['url'] ); ?>" class="qs-author-box__social" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr( sprintf( __( '%1$s on %2$s', 'qs-addons' ), $author_name, $social_link['label'] ) ); ?>">
-					<i class="fa-brands fa-<?php echo esc_attr( $social_link['icon'] ); ?> qs-icon h-4 w-4" aria-hidden="true"></i>
-				</a>
-			<?php endforeach; ?>
-		</div>
+	<?php if ( ! $is_main_layout ) : ?>
+		<?php $render_author_box_details(); ?>
 	<?php endif; ?>
 </div>

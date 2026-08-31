@@ -1,5 +1,10 @@
 import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
-import { PanelBody, TextControl, ToggleControl } from '@wordpress/components';
+import {
+	PanelBody,
+	SelectControl,
+	TextControl,
+	ToggleControl,
+} from '@wordpress/components';
 
 export default function Edit( { attributes, setAttributes } ) {
 	const {
@@ -10,15 +15,46 @@ export default function Edit( { attributes, setAttributes } ) {
 		showLinkedIn = true,
 		showX = true,
 		showFacebook = true,
+		layout = 'sidebar',
 	} = attributes;
+	const isMainLayout = layout === 'main';
 	const blockProps = useBlockProps( {
-		className: 'qs-author-box',
+		className: `qs-author-box${ isMainLayout ? ' qs-author-box-main' : '' }`,
 	} );
+	const authorDetails = (
+		<>
+			<div className="qs-author-box__bio">
+				<p>
+					Author details are pulled from the selected post author's WordPress
+					profile.
+				</p>
+				<p>
+					Use the user profile screen to edit the bio, role and social profile
+					URLs.
+				</p>
+			</div>
+
+			<div className="qs-author-box__socials" aria-label="Author social profiles">
+				{ showLinkedIn && <span className="qs-author-box__social">in</span> }
+				{ showX && <span className="qs-author-box__social">X</span> }
+				{ showFacebook && <span className="qs-author-box__social">f</span> }
+			</div>
+		</>
+	);
 
 	return (
 		<>
 			<InspectorControls>
 				<PanelBody title="Author Box" initialOpen={ true }>
+					<SelectControl
+						label="Layout"
+						value={ layout }
+						options={ [
+							{ label: 'Sidebar', value: 'sidebar' },
+							{ label: 'Main content', value: 'main' },
+						] }
+						onChange={ ( value ) => setAttributes( { layout: value } ) }
+					/>
 					<TextControl
 						label="Written by text"
 						value={ writtenByText }
@@ -85,25 +121,11 @@ export default function Edit( { attributes, setAttributes } ) {
 								Founder · WordPress Specialist
 							</p>
 						) }
+						{ isMainLayout && authorDetails }
 					</div>
 				</div>
 
-				<div className="qs-author-box__bio">
-					<p>
-						Author details are pulled from the selected post author's WordPress
-						profile.
-					</p>
-					<p>
-						Use the user profile screen to edit the bio, role and social
-						profile URLs.
-					</p>
-				</div>
-
-				<div className="qs-author-box__socials" aria-label="Author social profiles">
-					{ showLinkedIn && <span className="qs-author-box__social">in</span> }
-					{ showX && <span className="qs-author-box__social">X</span> }
-					{ showFacebook && <span className="qs-author-box__social">f</span> }
-				</div>
+				{ ! isMainLayout && authorDetails }
 			</div>
 		</>
 	);
