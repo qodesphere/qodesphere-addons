@@ -1,0 +1,58 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "qs-addons/author-box",
+  "version": "1.0.0",
+  "title": "QodeSphere Author Box",
+  "category": "widgets",
+  "icon": "admin-users",
+  "description": "Displays the current post author profile with avatar, bio, role and social links.",
+  "keywords": [
+    "author",
+    "profile",
+    "bio",
+    "social"
+  ],
+  "textdomain": "qs-addons",
+  "usesContext": [
+    "postId",
+    "postType"
+  ],
+  "supports": {
+    "html": false,
+    "align": false,
+    "customClassName": true
+  },
+  "attributes": {
+    "writtenByText": {
+      "type": "string",
+      "default": "Written by"
+    },
+    "showWrittenBy": {
+      "type": "boolean",
+      "default": true
+    },
+    "showRole": {
+      "type": "boolean",
+      "default": true
+    },
+    "showAvatar": {
+      "type": "boolean",
+      "default": true
+    },
+    "showLinkedIn": {
+      "type": "boolean",
+      "default": true
+    },
+    "showX": {
+      "type": "boolean",
+      "default": true
+    },
+    "showFacebook": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

@@ -22,6 +22,7 @@ require_once QS_ADDONS_PATH . 'includes/database.php';
 require_once QS_ADDONS_PATH . 'includes/rest-api.php';
 require_once QS_ADDONS_PATH . 'includes/admin-feedback.php';
 require_once QS_ADDONS_PATH . 'includes/admin-settings.php';
+require_once QS_ADDONS_PATH . 'includes/user-profile.php';
 
 register_activation_hook( __FILE__, 'qs_addons_install' );
 add_action( 'plugins_loaded', 'qs_addons_maybe_upgrade_database' );
@@ -35,6 +36,7 @@ function qs_addons_register_blocks() {
 		'table-of-contents',
 		'post-feedback',
 		'post-share',
+		'author-box',
 		'newsletter-signup',
 		'brevo-newsletter',
 		'contact-form',
